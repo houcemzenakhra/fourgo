@@ -1,0 +1,23 @@
+{
+  "name": "@fourgo/services",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sms": "./src/sms.ts",
+    "./routing": "./src/routing.ts",
+    "./payments": "./src/payments.ts",
+    "./storage": "./src/storage.ts",
+    "./redis": "./src/redis.ts",
+    "./scheduler": "./src/scheduler.ts"
+  },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": {
+    "@fourgo/core": "workspace:*",
+    "@vercel/blob": "2.9.0",
+    "@vercel/queue": "0.11.0",
+    "ioredis": "6.0.0"
+  },
+  "devDependencies": { "typescript": "^5", "vitest": "5.1.1", "@types/node": "^22.20.7" }
+}

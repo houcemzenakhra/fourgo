@@ -1,0 +1,24 @@
+{
+  "name": "fourgo-platform",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@fourgo/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d postgres redis",
+    "db:migrate": "pnpm --filter @fourgo/db migrate",
+    "db:seed": "pnpm --filter @fourgo/web seed",
+    "db:generate": "pnpm --filter @fourgo/db generate"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "typescript": "^5",
+    "@types/node": "^22.20.7"
+  }
+}

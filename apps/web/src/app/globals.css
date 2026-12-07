@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Fourgo brand: Atlas Navy (main) · Sahara Orange (accent) · Route Teal (support) ---------- */
+:root {
+  --navy: #16255c;          /* main: structure, headings, dark sections, text on accent */
+  --navy-soft: #eef1fa;
+  --brand: #ff6b1a;         /* accent fill: primary actions, prices, active states (label in navy) */
+  --brand-strong: #f05a0a;
+  --brand-soft: #fff1e8;
+  --accent-ink: #c2410c;    /* accent as text/icon on light grounds (4.7:1+) */
+  --teal: #0fb5a2;          /* support: routes, chains, savings, success graphics */
+  --teal-ink: #0b7d70;
+  --teal-soft: #e6f7f4;
+  --ink: #16255c;
+  --surface-0: #ffffff;
+  --surface-1: #f4f6fb;
+  --surface-2: #e9edf5;
+  --border: #e2e7f0;
+  --text: #121b3a;
+  --text-2: #5e6b85;
+  --text-3: #8a94ab;
+  --success: #0b7d70;
+  --success-soft: #e6f7f4;
+  --warning: #b54708;
+  --warning-soft: #fef3e2;
+  --danger: #b42318;
+  --danger-soft: #feeceb;
+  --info: #2b47a8;
+  --info-soft: #eef1fa;
+  --chart-1: #16255c;
+  --chart-2: #ff6b1a;
+  --chart-3: #0fb5a2;
+  --chart-muted: #c3cad6;
+  --chart-grid: #e2e7f0;
+  --shadow-card: 0 1px 2px rgb(22 37 92 / 0.06), 0 4px 14px rgb(22 37 92 / 0.06);
+  --shadow-sheet: 0 -6px 30px rgb(22 37 92 / 0.1);
+  --shadow-modal: 0 24px 60px rgb(22 37 92 / 0.22);
+}
+.dark {
+  --navy: #8fa3e8;
+  --navy-soft: #1a2547;
+  --brand: #ff7a2e;
+  --brand-strong: #ff8c4a;
+  --brand-soft: #3a2314;
+  --accent-ink: #ff7a2e;
+  --teal: #2dd4bf;
+  --teal-ink: #2dd4bf;
+  --teal-soft: #0f2e2e;
+  --surface-0: #0b1226;
+  --surface-1: #131c33;
+  --surface-2: #1c2742;
+  --border: #26324f;
+  --text: #f3f5fa;
+  --text-2: #97a2b8;
+  --text-3: #6b7793;
+  --success: #2dd4bf;
+  --success-soft: #0f2e2e;
+  --warning: #fdb022;
+  --warning-soft: #33290f;
+  --danger: #ff8a80;
+  --danger-soft: #3a1617;
+  --info: #8fa3e8;
+  --info-soft: #1a2547;
+  --chart-1: #8fa3e8;
+  --chart-2: #ff7a2e;
+  --chart-3: #2dd4bf;
+  --chart-muted: #3a4766;
+  --chart-grid: #26324f;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
+  --shadow-sheet: 0 -8px 30px rgb(0 0 0 / 0.4);
+  --shadow-modal: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-teal-soft: var(--teal-soft);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-modal: var(--shadow-modal);
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 20px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Type scale: Display 34/40 · Title L 24/32 · Title M 20/28 · Body L 17/24 · Body M 15/22 · Label 13/18 · Caption 12/16 */
+@utility text-display { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@utility text-title-l { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.015em; }
+@utility text-title-m { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+@utility text-body-l { font-size: 17px; line-height: 24px; }
+@utility text-body-m { font-size: 15px; line-height: 22px; }
+@utility text-label { font-size: 13px; line-height: 18px; font-weight: 600; }
+@utility text-caption { font-size: 12px; line-height: 16px; font-weight: 500; }
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+html { -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--surface-0); color: var(--text); }
+body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "Inter Variable", system-ui, sans-serif; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--brand) 30%, transparent); }
+
+/* Leaflet polish */
+.leaflet-container { background: var(--surface-1); font-family: var(--font-sans); }
+.leaflet-control-attribution { font-size: 10px !important; background: color-mix(in srgb, var(--surface-0) 75%, transparent) !important; color: var(--text-3) !important; }
+.leaflet-control-attribution a { color: var(--text-2) !important; }
+.leaflet-control-zoom { border: none !important; box-shadow: var(--shadow-card) !important; border-radius: 12px !important; overflow: hidden; }
+.leaflet-control-zoom a { background: var(--surface-0) !important; color: var(--text) !important; border-color: var(--border) !important; }
+.fg-marker { background: none; border: none; }
+.fg-van { transition: transform 900ms linear; }
+.leaflet-marker-icon.fg-marker { transition: transform 1950ms linear; }
+.leaflet-zoom-anim .leaflet-marker-icon.fg-marker { transition: none; }
+
+@keyframes fg-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+.fg-pulse { animation: fg-pulse 1.8s var(--ease-standard) infinite; }
+@keyframes fg-dash { to { stroke-dashoffset: -24; } }
+.fg-route-anim { animation: fg-dash 1.2s linear infinite; }
+@keyframes fg-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, var(--surface-1) 0%, var(--surface-2) 50%, var(--surface-1) 100%); background-size: 800px 100%; animation: fg-shimmer 1.4s linear infinite; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

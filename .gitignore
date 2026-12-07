@@ -1,0 +1,19 @@
+node_modules
+.next
+.turbo
+.env
+.env.local
+.vercel
+*.tsbuildinfo
+coverage
+apps/web/data
+apps/web/.uploads
+# Flutter
+apps/driver/.dart_tool
+apps/driver/build
+apps/driver/.flutter-plugins*
+apps/driver/ios/Pods
+apps/driver/android/.gradle
+apps/driver/android/local.properties
+apps/driver/lib/**/*.g.dart
+apps/driver/lib/**/*.freezed.dart
