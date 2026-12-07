@@ -1,5 +1,7 @@
 # Fourgo platform
 
+> **Setup status and remaining to-dos: see [`SETUP.md`](SETUP.md).**
+
 Fourgo is a cargo-van marketplace for local moving in Algeria. Customers book a van at a fixed price, drivers get
 offers live and are paid per job, and route chaining fills the empty return trip.
 
