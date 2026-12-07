@@ -4,7 +4,7 @@ import { userIdFromToken } from "@/lib/server/http";
 import { handleSocket } from "@/lib/server/realtime";
 
 // A socket lives until the function's max duration; clients reconnect with backoff.
-export const maxDuration = 800;
+export const maxDuration = 300; // Hobby maximum; raise to 800 on Pro
 
 /** On Vercel: upgrade this request to a WebSocket. Locally the same handler is mounted by server.ts. */
 export async function GET(req: Request) {

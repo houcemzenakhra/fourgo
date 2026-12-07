@@ -72,8 +72,8 @@ BASE=http://localhost:3000 pnpm --filter @fourgo/web e2e   # 15 end-to-end check
 
 1. Import the repo into Vercel and set **Root Directory = `apps/web`**. `apps/web/vercel.ts` configures:
    - the build, with migrations run first;
-   - the region, `cdg1` (Paris, the closest region to Algeria);
-   - the WebSocket function at `/api/ws`, with an 800-second max duration;
+   - the region, `fra1` (Frankfurt, same city as the Neon database);
+   - the WebSocket function at `/api/ws` (300 s on Hobby, 800 s on Pro; clients reconnect);
    - the Vercel Queues consumer for the `dispatch` topic;
    - the 1-minute sweep schedule.
 2. Add the integrations from the Vercel Marketplace. Each one sets its own env vars:

@@ -7,3 +7,5 @@ export async function GET(req: Request) {
   }
   return Response.json(await sweep());
 }
+
+export const POST = GET;

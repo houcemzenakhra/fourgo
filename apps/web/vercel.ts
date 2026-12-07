@@ -7,14 +7,15 @@ import type { VercelConfig } from "@vercel/config/v1";
 export const config: VercelConfig = {
   framework: "nextjs",
   installCommand: "pnpm install --frozen-lockfile",
-  buildCommand: "pnpm --filter @fourgo/db migrate && pnpm build",
-  regions: ["cdg1"], // Paris: closest Vercel region to Algeria; put the Neon database in eu-central/eu-west too
+  // Migrations run on every deploy. SEED_DEMO=1 (staging) also loads the demo dataset into an empty database.
+  buildCommand: 'if [ "$SEED_DEMO" = "1" ]; then pnpm seed; else pnpm --filter @fourgo/db migrate; fi && pnpm build',
+  regions: ["fra1"], // Frankfurt: same city as the Neon database (aws-eu-central-1), ~35 ms from Algiers
   functions: {
-    "src/app/api/ws/route.ts": { maxDuration: 800 },
+    "src/app/api/ws/route.ts": { maxDuration: 300 }, // 800 on Pro
     // Delayed dispatch checks: send("dispatch", …, { delaySeconds: 20 }) is consumed here.
     "src/app/api/queues/dispatch/route.ts": { experimentalTriggers: [{ type: "queue/v2beta", topic: "dispatch" }] },
   },
   schedules: {
-    sweep: { schedule: "* * * * *", path: "/api/cron/sweep" },
+    sweep: { schedule: "* * * * *", path: "/api/cron/sweep", requestMethod: "GET" },
   },
 };
