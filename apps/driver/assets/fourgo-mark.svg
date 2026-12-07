@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' role='img' aria-label='Fourgo'><title>Fourgo</title><rect width='64' height='64' rx='16' fill='#16255C'/>
+<rect x='11' y='14' width='27' height='21' rx='3.5' fill='#FF6B1A'/>
+<path d='M40 20h7.2a3 3 0 0 1 2.5 1.35l4.1 6.1a3 3 0 0 1 .5 1.7V33a2 2 0 0 1-2 2H40z' fill='#FF6B1A'/>
+<path d='M42.5 23h4.2l3.3 5h-7.5z' fill='#16255C'/>
+<circle cx='19' cy='36' r='4.6' fill='#16255C' stroke='#FF6B1A' stroke-width='2.6'/>
+<circle cx='45' cy='36' r='4.6' fill='#16255C' stroke='#FF6B1A' stroke-width='2.6'/>
+<path d='M49 47.5C41 51.5 25 51.5 16 47.8' fill='none' stroke='#0FB5A2' stroke-width='3.6' stroke-linecap='round'/>
+<path d='M10.4 45.6L18.3 44.2L15.1 51.9Z' fill='#0FB5A2' stroke='#0FB5A2' stroke-width='1.2' stroke-linejoin='round'/></svg>

@@ -42,7 +42,7 @@ export default function Ops() {
   const alerts = data?.jobs.filter((j) => j.stuck || j.status === "no_driver") ?? [];
   return (
     <div>
-      <PageHead title="Live operations" sub="Algiers · updates every 3 seconds" right={<Badge tone="bg-success-soft text-success" dot>Live</Badge>} />
+      <PageHead title="Live operations" sub="Algiers · live over WebSocket" right={<Badge tone="bg-success-soft text-success" dot>Live</Badge>} />
       <div className="grid grid-cols-2 gap-3 px-5 md:grid-cols-4 lg:px-8">
         <KpiSpark label="Live jobs" icon={<Package className="size-4" />} value={<AnimatedNumber value={k?.liveJobs ?? 0} />} />
         <KpiSpark label="Searching" icon={<Search className="size-4" />} value={<AnimatedNumber value={k?.searching ?? 0} />} />

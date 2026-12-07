@@ -12,9 +12,16 @@ const eslintConfig = defineConfig([
       "react-hooks/purity": "warn",
       "react-hooks/set-state-in-effect": "warn",
       "react-hooks/preserve-manual-memoization": "warn",
+      // Destructuring to drop fields ({ version: _v, ...rest }) is intentional.
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_" }],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "data/**"]),
+  {
+    // The end-to-end script reads untyped JSON frames from the socket.
+    files: ["test/**"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
+  },
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "data/**", ".uploads/**"]),
 ]);
 
 export default eslintConfig;

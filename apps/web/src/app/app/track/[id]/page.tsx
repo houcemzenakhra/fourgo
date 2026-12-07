@@ -141,7 +141,7 @@ export default function TrackPage({ params }: { params: Promise<{ id: string }> 
             {job.status === "searching" && <Searching job={job} onCancel={() => act({ action: "cancel", reason: "Changed my mind" }, "Search cancelled")} busy={busy} />}
             {job.status === "no_driver" && <NoDriver job={job} act={act} busy={busy} />}
             {job.payment === "card" && (job.paymentStatus === "pending" || job.paymentStatus === "failed") && !["cancelled", "completed"].includes(job.status) && <PayBanner job={job} />}
-            {(job.status === "scheduled" || job.status === "open" || job.status === "assigned") && <Waiting job={job} onCancel={() => setCancel(true)} onChat={() => setChat(true)} lang={lang} />}
+            {(job.status === "scheduled" || job.status === "open" || job.status === "assigned") && !(job.mode === "now" && job.payment === "card" && job.paymentStatus !== "paid") && <Waiting job={job} onCancel={() => setCancel(true)} onChat={() => setChat(true)} lang={lang} />}
             {active && (
               <Active job={job} freeWaitMin={data.freeWaitMin} serverTime={data.serverTime} unread={data.lastMessage && data.lastMessage.senderId !== job.customerId ? data.lastMessage.body : null} onChat={() => setChat(true)} onCall={() => setCall(true)} onShare={share} onSos={() => setSos(true)} onCancel={() => setCancel(true)} />
             )}

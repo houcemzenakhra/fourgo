@@ -8,7 +8,7 @@ import { call } from "@/lib/client";
 /** Development stand-in for the Chargily Pay hosted page. Never reachable when PAYMENTS_PROVIDER=chargily. */
 export default function MockCheckout({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const { data } = useSWR<{ amount: number; purpose: string }>(`/api/payments?id=${id}`, (u: string) => call<any>(u));
+  const { data } = useSWR<{ amount: number; purpose: string }>(`/api/payments?id=${id}`, (u: string) => call<{ amount: number; purpose: string }>(u));
   const [busy, setBusy] = useState<string | null>(null);
   const finish = async (result: "paid" | "failed") => {
     setBusy(result);

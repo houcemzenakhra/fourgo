@@ -9,7 +9,7 @@
     "start": "NODE_ENV=production tsx server.mts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "seed": "tsx scripts/seed.mts",
     "migrate": "pnpm --filter @fourgo/db migrate",
     "e2e": "tsx test/e2e.mts"

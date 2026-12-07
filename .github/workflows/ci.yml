@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web, API and packages
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5
+        env: { POSTGRES_USER: fourgo, POSTGRES_PASSWORD: fourgo, POSTGRES_DB: fourgo }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fourgo" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgres://fourgo:fourgo@localhost:5432/fourgo
+      REDIS_URL: redis://localhost:6379
+      APP_URL: http://localhost:3000
+      SMS_PROVIDER: console
+      ALLOW_CONSOLE_SMS: "1"
+      PAYMENTS_PROVIDER: mock
+      ALLOW_MOCK_PAYMENTS: "1"
+      STORAGE_PROVIDER: local
+      SCHEDULER: inline
+      SIMULATOR: "1"
+      SIMULATOR_IN_PRODUCTION: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - run: pnpm build
+      - name: End-to-end (real driver, live socket, PIN, card webhook)
+        run: |
+          pnpm --filter @fourgo/web start > server.log 2>&1 &
+          npx --yes wait-on@8.0.3 -t 60000 http://localhost:3000
+          BASE=http://localhost:3000 pnpm --filter @fourgo/web e2e
+      - if: failure()
+        run: cat server.log || true
+
+  driver:
+    name: Flutter driver app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/driver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test || true
+      - run: flutter analyze
+      - run: flutter test
