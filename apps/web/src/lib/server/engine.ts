@@ -34,7 +34,7 @@ export function setStatus(job: Job, status: JobStatus, note?: string, at = Date.
 /* ================================================================================================
  * Dispatch: offer a "now" job to the nearest free driver, one at a time, 20 s each.
  * Runs on: job creation, a driver's decline, the delayed check after each offer (Vercel Queues),
- * and the once-a-minute sweep. Each run locks the job row, so concurrent runs can't double-offer.
+ * and the periodic sweep. Each run locks the job row, so concurrent runs can't double-offer.
  * ============================================================================================== */
 export async function dispatch(jobId: string, reason: "new" | "declined" | "expired" | "sweep" | "retry" = "new") {
   const next = await transaction(async (t) => {
@@ -416,11 +416,13 @@ export async function jobView(job: StoredJob | Job, viewerId: string | null) {
   };
 }
 
-/* ---------------- sweep (Vercel Schedules, every minute) ---------------- */
+/* ---------------- sweep (Vercel Schedules, every 15 min on Hobby) ---------------- */
 export async function sweep() {
   const now = Date.now();
-  // 1. release scheduled jobs 30 min before pickup
-  const due = await listJobs(and(eq(jobsT.status, "scheduled"), sql`${jobsT.driverId} is null`, lt(jobsT.scheduledAt, now + 30 * 60_000), sql`${jobsT.paymentStatus} <> 'pending'`));
+  // 1. release scheduled jobs for matching ahead of pickup. The window covers the sweep cadence plus jitter
+  //    (up to 30 min on Hobby), so a job is always released at least ~30 min before its pickup time.
+  const releaseMs = Number(process.env.RELEASE_BEFORE_MIN ?? 60) * 60_000;
+  const due = await listJobs(and(eq(jobsT.status, "scheduled"), sql`${jobsT.driverId} is null`, lt(jobsT.scheduledAt, now + releaseMs), sql`${jobsT.paymentStatus} <> 'pending'`));
   for (const j of due) {
     await transaction(async (t) => {
       const job = await lockJob(j.id, t);

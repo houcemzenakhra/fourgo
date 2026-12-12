@@ -77,7 +77,7 @@ BASE=http://localhost:3000 pnpm --filter @fourgo/web e2e   # 15 end-to-end check
    - the region, `fra1` (Frankfurt, same city as the Neon database);
    - the WebSocket function at `/api/ws` (300 s on Hobby, 800 s on Pro; clients reconnect);
    - the Vercel Queues consumer for the `dispatch` topic;
-   - the 1-minute sweep schedule.
+   - the sweep schedule (every 15 min on Hobby, every minute on Pro).
 2. Add the integrations from the Vercel Marketplace. Each one sets its own env vars:
    - **Neon** sets `DATABASE_URL`. Create the database in an EU region; PostGIS is enabled by the first migration.
    - **Upstash Redis** sets `REDIS_URL`. Use the TCP `rediss://` URL, because pub/sub needs it.

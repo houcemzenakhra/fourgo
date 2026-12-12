@@ -4,7 +4,7 @@
  * SCHEDULER=queue   Vercel Queues: send('dispatch', payload, { delaySeconds }) — durable, at-least-once,
  *                   consumed by app/api/queues/dispatch (registered in vercel.ts). Production default on Vercel.
  * SCHEDULER=inline  setTimeout in the current process. For local dev and tests only: a restart loses timers,
- *                   which the once-a-minute sweep (/api/cron/sweep) then repairs.
+ *                   which the periodic sweep (/api/cron/sweep) then repairs.
  * Handlers must be idempotent: a message can arrive twice, or after the job already moved on.
  */
 export type Task = { topic: "dispatch"; jobId: string; seq: number };

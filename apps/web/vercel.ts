@@ -16,6 +16,8 @@ export const config: VercelConfig = {
     "src/app/api/queues/dispatch/route.ts": { experimentalTriggers: [{ type: "queue/v2beta", topic: "dispatch" }] },
   },
   schedules: {
-    sweep: { schedule: "* * * * *", path: "/api/cron/sweep", requestMethod: "GET" },
+    // Hobby: at most every 15 min with a fixed 15-min jitter. On Pro, use "* * * * *" with jitter: 1.
+    // Offer timeouts don't depend on this (Vercel Queues); the sweep only releases scheduled jobs and repairs stalls.
+    sweep: { schedule: "*/15 * * * *", path: "/api/cron/sweep", requestMethod: "GET" },
   },
 };

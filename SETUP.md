@@ -19,7 +19,7 @@ Last updated: 7 Dec 2026
 | Preview protection | Preview URLs require a Vercel login (Vercel Authentication) |
 | Blob store | `fourgo-uploads` (fra1), connected to the project; `BLOB_READ_WRITE_TOKEN` is set automatically |
 | Env vars | see the table below |
-| Deploy config | `apps/web/vercel.ts`: migrations run before every build; Vercel Queues consumer for `dispatch`; sweep schedule every minute; WebSocket at `/api/ws` |
+| Deploy config | `apps/web/vercel.ts`: migrations run before every build; Vercel Queues consumer for `dispatch`; sweep schedule every 15 min (Hobby limit); WebSocket at `/api/ws` |
 | First build | Deployment `dpl_4w99JTPJEphjNrenDe6dHMUHQkAQ`, triggered from GitHub `main` |
 
 ### Environment variables already in Vercel
@@ -117,9 +117,9 @@ services; add a "disable battery optimisation" prompt if needed).
 
 - [ ] Build log shows `✓ migrations applied` (nothing new to apply on the first run)
 - [ ] `/api/nearby` returns `{"vans":[],"etaMin":null}` (database reachable)
-- [ ] Vercel → Settings → Cron Jobs / Schedules shows **sweep** every minute. If your plan rejects a
-      1-minute schedule, change it to `*/5 * * * *` in `vercel.ts`; delayed dispatch checks still run
-      through Queues.
+- [ ] Vercel → project → Schedules shows **sweep** every 15 minutes (the Hobby maximum; the first deploy
+      failed with `schedules_jitter_exceeds_cadence` on a 1-minute schedule). On Pro, switch to every minute
+      with `jitter: 1`. Offer timeouts don't depend on it: they run through Queues.
 - [ ] Vercel → Queues shows topic **dispatch** with a consumer
 - [ ] After Redis: open the app on two devices and check that a booking's status updates on both without
       refreshing
