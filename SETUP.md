@@ -3,7 +3,7 @@
 One place for everything that's set up, and everything still to do before launch.
 Tick items as you go, and keep this file up to date in the repo.
 
-Last updated: 7 Dec 2026
+Last updated: 12 Dec 2026
 
 ---
 
@@ -20,7 +20,9 @@ Last updated: 7 Dec 2026
 | Blob store | `fourgo-uploads` (fra1), connected to the project; `BLOB_READ_WRITE_TOKEN` is set automatically |
 | Env vars | see the table below |
 | Deploy config | `apps/web/vercel.ts`: migrations run before every build; Vercel Queues consumer for `dispatch`; sweep schedule every 15 min (Hobby limit); WebSocket at `/api/ws` |
-| First build | Deployment `dpl_4w99JTPJEphjNrenDe6dHMUHQkAQ`, triggered from GitHub `main` |
+| First build | `dpl_4w99…` failed at deploy: a 1-minute schedule isn't allowed on Hobby. Fixed in `bfbbd9c` (sweep every 15 min) |
+| Working preview | `dpl_EBJmdmMyAGZmfDaR7su4uxcycyXJ` · https://fourgo-git-main-houcemzenakhras-projects.vercel.app (behind your Vercel login) · functions in fra1, database reachable |
+| Production | **No successful production deployment yet.** Promote the preview, or push to `main` after step 1, once steps 2–3 are done |
 
 ### Environment variables already in Vercel
 
@@ -115,8 +117,10 @@ services; add a "disable battery optimisation" prompt if needed).
 
 ## 🔍 Things to check after the first deploy
 
-- [ ] Build log shows `✓ migrations applied` (nothing new to apply on the first run)
-- [ ] `/api/nearby` returns `{"vans":[],"etaMin":null}` (database reachable)
+- [x] Build succeeds and deploys (preview `dpl_EBJm…`, 12 Dec)
+- [x] `/api/nearby` and `/api/routes` return 200 from fra1 (database and PostGIS reachable)
+- [x] `/login` renders
+- [ ] Production deployment (after Redis and Twilio)
 - [ ] Vercel → project → Schedules shows **sweep** every 15 minutes (the Hobby maximum; the first deploy
       failed with `schedules_jitter_exceeds_cadence` on a 1-minute schedule). On Pro, switch to every minute
       with `jitter: 1`. Offer timeouts don't depend on it: they run through Queues.
